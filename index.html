@@ -216,6 +216,42 @@
     </section>
 
   </main>
+  <!-- Latest Posts Section -->
+<section class="max-w-5xl mx-auto px-4 py-12">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-bold text-[#000080]">Latest Articles</h2>
+    <a href="/blog.html" class="text-sm font-semibold text-[#FF4500] hover:underline">View All →</a>
+  </div>
+  <div id="latest-posts" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- পোস্টগুলো এখানে অটোমেটিক লোড হবে -->
+  </div>
+</section>
+
+<script>
+  fetch('/posts.json')
+    .then(response => response.json())
+    .then(posts => {
+      const container = document.getElementById('latest-posts');
+      // শুধু সর্বশেষ ৩টি পোস্ট দেখাবে (চাইলে সংখ্যা পরিবর্তন করতে পারেন)
+      const latestPosts = posts.slice(0, 3); 
+      
+      container.innerHTML = latestPosts.map(post => `
+        <article class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+          <a href="${post.url}">
+            <img src="${post.image}" alt="${post.title}" class="w-full h-44 object-cover" />
+          </a>
+          <div class="p-4">
+            <span class="text-xs font-semibold uppercase text-[#FF4500]">${post.category}</span>
+            <h3 class="mt-1 text-base font-bold text-black">
+              <a href="${post.url}" class="hover:text-[#000080]">${post.title}</a>
+            </h3>
+            <p class="mt-2 text-xs text-slate-500">${post.date}</p>
+          </div>
+        </article>
+      `).join('');
+    })
+    .catch(error => console.error('Error loading posts:', error));
+</script>
 
   <!-- Footer -->
   <footer class="bg-[#FFFFFF] border-t border-gray-200 mt-12">
